@@ -89,7 +89,7 @@ def business(full=False):
     b = {'@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID, 'name': C.BRAND,
          'alternateName': ['Yonatan Handyman', 'יונתן ההנדימן'],
          'description': 'הנדימן לבית ולמשרד במרכז ובשרון: תליית מדפים וטלוויזיות, הרכבת רהיטים, תיקוני דלתות ותיקונים קטנים, במחיר סגור מראש.',
-         'url': D + '/', 'telephone': '+972-54-456-0552', 'email': C.EMAIL,
+         'url': D + '/', 'telephone': '+972-53-619-4330', 'email': C.EMAIL,
          'logo': D + '/logo.png', 'image': D + '/og-image.jpg', 'priceRange': '₪₪', 'currenciesAccepted': 'ILS',
          'address': {'@type': 'PostalAddress', 'addressRegion': 'המרכז והשרון', 'addressCountry': 'IL'},
          'openingHoursSpecification': [
@@ -102,7 +102,7 @@ def business(full=False):
         b['aggregateRating'] = {'@type': 'AggregateRating', 'ratingValue': C.RATING, 'reviewCount': C.RATING_COUNT, 'bestRating': '5'}
     if full:
         b['founder'] = {'@type': 'Person', 'name': 'יונתן', 'jobTitle': 'הנדימן'}
-        b['contactPoint'] = {'@type': 'ContactPoint', 'telephone': '+972-54-456-0552', 'email': C.EMAIL, 'contactType': 'customer service', 'availableLanguage': ['he']}
+        b['contactPoint'] = {'@type': 'ContactPoint', 'telephone': '+972-53-619-4330', 'email': C.EMAIL, 'contactType': 'customer service', 'availableLanguage': ['he']}
         b['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'שירותי הנדימן', 'itemListElement':
             [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': s[1], 'description': s[2]}} for s in C.SERVICES] +
             [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n},
