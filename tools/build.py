@@ -416,7 +416,12 @@ def gallery_section():
     items = getattr(C, 'GALLERY', [])
     if not items:
         return ''
-    cards = ''.join('<figure class="gal-item"><img src="/img/gallery/%s" alt="%s" width="900" height="1200" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (f, alt, cap) for f, cap, alt in items)
+    def card(it):
+        f, cap, alt = it[:3]
+        wide = len(it) > 3 and it[3] == 'wide'
+        w, h = (1200, 800) if wide else (900, 1200)
+        return '<figure class="gal-item%s"><img src="/img/gallery/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (' wide' if wide else '', f, alt, w, h, cap)
+    cards = ''.join(card(it) for it in items)
     return f'''<section class="section alt" id="gallery" aria-labelledby="gallery-h">
   <div class="wrap">
     <h2 id="gallery-h">גלריית עבודות</h2>

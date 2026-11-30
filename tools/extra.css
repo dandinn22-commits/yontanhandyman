@@ -117,6 +117,10 @@ html.mark-links a{text-decoration:underline!important;outline:1px dashed current
 @media (max-width:520px){.gallery{grid-template-columns:minmax(0,1fr)}}
 .gal-item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .gal-item img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-bottom:4px solid var(--orange)}
+.gallery{grid-auto-flow:dense}
+.gal-item.wide{grid-column:span 2}
+.gal-item.wide img{aspect-ratio:auto;flex:1;min-height:0;height:100%}
+@media (max-width:520px){.gal-item.wide{grid-column:auto}.gal-item.wide img{aspect-ratio:3/2;height:auto}}
 .gal-item figcaption{padding:12px 16px;font-weight:700;color:var(--navy-ink)}
 
 /* תמונה להמחשה בדפי שירות ובמדריכים */
