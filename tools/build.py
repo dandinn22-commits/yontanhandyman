@@ -394,7 +394,12 @@ def area_lists():
 
 
 def guide_cards(items=None):
-    out = ''.join(f'''<a class="guide-card" href="/guides/{g['slug']}/"><h3>{g['short']}</h3><p>{g['desc']}</p><span>לקריאת המדריך ←</span></a>''' for g in (items or GUIDES))
+    def thumb(g):
+        spec = g.get('img')
+        if not spec or not os.path.exists(os.path.join(ROOT, 'img', spec[0])):
+            return ''
+        return '<img class="guide-thumb" src="/img/%s" alt="%s" width="800" height="600" loading="lazy" decoding="async">' % spec
+    out = ''.join(f'''<a class="guide-card" href="/guides/{g['slug']}/">{thumb(g)}<h3>{g['short']}</h3><p>{g['desc']}</p><span>לקריאת המדריך ←</span></a>''' for g in (items or GUIDES))
     return '<div class="guide-cards">%s</div>' % out
 
 
