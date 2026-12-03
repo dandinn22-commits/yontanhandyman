@@ -393,6 +393,18 @@ def area_lists():
 <ul class="areas">{li([c for c in CITIES if not c['main']])}</ul>'''
 
 
+HE_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר']
+
+def he_date(iso):
+    """2026-11-29 -> 29 בנובמבר 2026"""
+    y, m, d = iso.split('-')
+    return '%d ב%s %s' % (int(d), HE_MONTHS[int(m) - 1], y)
+
+def g_upd(g):
+    """תאריך העדכון האחרון של מדריך (לתצוגה, לנתונים המובנים ולמפת האתר)."""
+    return g.get('updated', C.LAST_UPDATED)
+
+
 def guide_cards(items=None):
     def thumb(g):
         spec = g.get('img')
@@ -666,7 +678,7 @@ def build_guides():
         content = f'''<div class="wrap narrow"><nav class="breadcrumb" aria-label="מיקום באתר"><a href="/">דף הבית</a> / <a href="/guides/">מדריכים</a> / <span>{g['short']}</span></nav></div>
 <article class="article wrap narrow">
 <h1>{g['title']}</h1>
-<p class="article-meta">מאת {C.BRAND} · עודכן ב־<time datetime="{C.LAST_UPDATED}">{C.LAST_UPDATED_HE}</time></p>
+<p class="article-meta">מאת {C.BRAND} · עודכן ב־<time datetime="{g_upd(g)}">{he_date(g_upd(g))}</time></p>
 <p class="lead speak-lead">{fill(g['lead'])}</p>
 {page_fig(g.get('img'))}
 <nav class="toc" aria-label="תוכן המדריך"><p>במדריך:</p><ol>{toc}<li><a href="#faq">שאלות נפוצות</a></li></ol></nav>
@@ -681,7 +693,7 @@ def build_guides():
 </div>
 </article>
 {quote_band(g['cta'], 'שלחו רשימה ותמונה, ותקבלו מחיר סגור ומועד הגעה. יונתן עובד במרכז ובשרון.', 'טופס במדריך', job=g['job'])}'''
-        art = {'@type': 'Article', '@id': D + path + '#article', 'headline': g['title'], 'description': g['desc'], 'datePublished': C.LAST_UPDATED, 'dateModified': C.LAST_UPDATED,
+        art = {'@type': 'Article', '@id': D + path + '#article', 'headline': g['title'], 'description': g['desc'], 'datePublished': g.get('published', C.LAST_UPDATED), 'dateModified': g_upd(g),
                'inLanguage': 'he-IL', 'image': D + ('/img/' + g['img'][0] if page_fig(g.get('img')) else '/og-image.jpg'), 'mainEntityOfPage': D + path, 'author': {'@id': BIZ_ID}, 'publisher': {'@id': BIZ_ID},
                'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['.speak-lead']}}
         extra = graph(business(), art, faq_node(g['faq'], path), crumbs_node([('דף הבית', '/'), ('מדריכים', '/guides/'), (g['short'], path)]))
@@ -855,7 +867,9 @@ def build_static():
 def build_seo():
     urls = [('/', '1.0')] + [('/%s/' % l['slug'], '0.9') for l in LANDINGS] + [('/%s/' % c['slug'], '0.9' if c['main'] else '0.7') for c in CITIES] + [('/guides/', '0.7')] + \
            [('/guides/%s/' % g['slug'], '0.6') for g in GUIDES] + [('/accessibility.html', '0.2'), ('/privacy.html', '0.2')]
-    rows = ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (D, u, C.LAST_UPDATED, p) for u, p in urls)
+    lastmod = {'/guides/%s/' % g['slug']: g_upd(g) for g in GUIDES}
+    lastmod['/guides/'] = max(g_upd(g) for g in GUIDES)
+    rows = ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (D, u, max(C.LAST_UPDATED, lastmod.get(u, C.LAST_UPDATED)), p) for u, p in urls)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % rows)
     bots = ['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Bingbot']
     robots = '# מנועי חיפוש ומנועים מבוססי בינה מלאכותית: מותר במפורש\n' + ''.join('User-agent: %s\n' % b for b in bots) + \
