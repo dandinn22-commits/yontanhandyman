@@ -3,7 +3,7 @@
 :root{
   --bg:#F1F6FA; --surface:#FFFFFF; --glass:rgba(241,246,250,.82); --card:rgba(255,255,255,.92); --ink:#0F1C33; --muted:#4A5872; --line:#D9E0EB;
   --navy:#06306B; --navy-ink:#06306B; --orange:#F27A1C; --orange-ink:#B8520A; --on-orange:#1A0E02;
-  --wa:#1F9D55; --tint:#E9EEF7; --paper:#FFFBF5; --paper-line:#E8D9C4;
+  --wa:#15803D; --tint:#E9EEF7; --paper:#FFFBF5; --paper-line:#E8D9C4;
   --f-display:"Secular One","Arial Hebrew",Arial,sans-serif;
   --f-body:"Assistant","Arial Hebrew",Arial,sans-serif;
 }

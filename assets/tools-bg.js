@@ -46,7 +46,7 @@
       side=1-side;
       if(!ok) continue;
       placed.push({l:ok.x,t:ok.top,r:ok.x+ok.w,b:ok.top+ok.h});
-      var img=new Image(); img.src=spr.src; img.alt=''; img.decoding='async'; img.className='tool';
+      var img=new Image(); img.src=spr.src; img.alt=''; img.decoding='async'; img.loading='lazy'; img.className='tool';
       img.style.cssText='left:'+ok.x+'px;top:'+ok.top+'px;width:'+ok.w+'px;';
       layer.appendChild(img);
       items.push({el:img,h:ok.h,cy:ok.top+ok.h/2,k:0.05+rand()*0.07,amp:amp,tf:'rotate('+rot.toFixed(1)+'deg)'+(flip?' scaleX(-1)':'')});

@@ -131,3 +131,5 @@ html.mark-links a{text-decoration:underline!important;outline:1px dashed current
 .page-fig{margin:0 0 20px;max-width:640px}
 .page-fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border-bottom:4px solid var(--orange);background:var(--tint)}
 .page-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

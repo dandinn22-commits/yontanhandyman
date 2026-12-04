@@ -186,9 +186,8 @@ def head(title, desc, path, extra='', robots='index, follow, max-image-preview:l
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{D}/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONT}">
+<link rel="preload" href="/assets/fonts/assistant-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/secular-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={v}">
 {extra}
 </head>'''
@@ -331,12 +330,12 @@ def chips():
 
 
 
-def page_fig(spec):
+def page_fig(spec, top=False):
     """תמונה להמחשה בדף שירות או במדריך. מוצגת רק אם הקובץ קיים ב-img/."""
     if not spec or not os.path.exists(os.path.join(ROOT, 'img', spec[0])):
         return ''
-    return ('<figure class="page-fig"><img src="/img/%s" alt="%s" width="640" height="480" loading="lazy" decoding="async">'
-            '<figcaption>תמונה להמחשה</figcaption></figure>' % (spec[0], spec[1]))
+    return ('<figure class="page-fig"><img src="/img/%s" alt="%s" width="640" height="480" %s decoding="async">'
+            '<figcaption>תמונה להמחשה</figcaption></figure>' % (spec[0], spec[1], 'fetchpriority="high"' if top else 'loading="lazy"'))
 
 def service_cards(texts=None):
     texts = texts or {}
@@ -406,12 +405,12 @@ def g_upd(g):
 
 
 def guide_cards(items=None):
-    def thumb(g):
+    def thumb(g, first=False):
         spec = g.get('img')
         if not spec or not os.path.exists(os.path.join(ROOT, 'img', spec[0])):
             return ''
-        return '<img class="guide-thumb" src="/img/%s" alt="%s" width="800" height="600" loading="lazy" decoding="async">' % spec
-    out = ''.join(f'''<a class="guide-card" href="/guides/{g['slug']}/">{thumb(g)}<h3>{g['short']}</h3><p>{g['desc']}</p><span>לקריאת המדריך ←</span></a>''' for g in (items or GUIDES))
+        return '<img class="guide-thumb" src="/img/%s" alt="%s" width="800" height="600" loading="%s" decoding="async">' % (spec[0], spec[1], 'eager' if first else 'lazy')
+    out = ''.join(f'''<a class="guide-card" href="/guides/{g['slug']}/">{thumb(g, i < 2 and items is None)}<h3>{g['short']}</h3><p>{g['desc']}</p><span>לקריאת המדריך ←</span></a>''' for i, g in enumerate(items or GUIDES))
     return '<div class="guide-cards">%s</div>' % out
 
 
@@ -656,6 +655,7 @@ def build_guides():
   <div class="wrap">
     <h1 id="h1">מדריכים לפני שמזמינים הנדימן</h1>
     <p class="section-lead">תשובות ברורות לשאלות שעולות לפני עבודה בבית: מה אפשר לעשות לבד, מה זה עולה, ומתי צריך בעל מקצוע.</p>
+    <h2 class="sr-only">כל המדריכים</h2>
     {guide_cards()}
   </div>
 </section>
@@ -680,7 +680,7 @@ def build_guides():
 <h1>{g['title']}</h1>
 <p class="article-meta">מאת {C.BRAND} · עודכן ב־<time datetime="{g_upd(g)}">{he_date(g_upd(g))}</time></p>
 <p class="lead speak-lead">{fill(g['lead'])}</p>
-{page_fig(g.get('img'))}
+{page_fig(g.get('img'), top=True)}
 <nav class="toc" aria-label="תוכן המדריך"><p>במדריך:</p><ol>{toc}<li><a href="#faq">שאלות נפוצות</a></li></ol></nav>
 {chr(10).join(secs)}
 <h2 id="faq">שאלות נפוצות</h2>
@@ -917,8 +917,10 @@ ExpiresByType application/javascript "access plus 1 year"
 def build_css():
     with open(os.path.join(HERE, 'base.css'), encoding='utf-8') as f:
         base = f.read()
+    with open(os.path.join(HERE, 'fonts.css'), encoding='utf-8') as f:
+        fonts = f.read()
     with open(os.path.join(HERE, 'extra.css'), encoding='utf-8') as f:
-        write('assets/site.css', base + f.read())
+        write('assets/site.css', fonts + base + f.read())
 
 
 def check_links():
