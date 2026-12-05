@@ -8,6 +8,9 @@ User-agent: PerplexityBot
 User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Bingbot
+User-agent: meta-webindexer
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
 Allow: /
 Disallow: /thank-you.html
 Disallow: /tools/

@@ -871,7 +871,7 @@ def build_seo():
     lastmod['/guides/'] = max(g_upd(g) for g in GUIDES)
     rows = ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (D, u, max(C.LAST_UPDATED, lastmod.get(u, C.LAST_UPDATED)), p) for u, p in urls)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % rows)
-    bots = ['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Bingbot']
+    bots = ['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Bingbot', 'meta-webindexer', 'meta-externalagent', 'meta-externalfetcher']
     robots = '# מנועי חיפוש ומנועים מבוססי בינה מלאכותית: מותר במפורש\n' + ''.join('User-agent: %s\n' % b for b in bots) + \
              'Allow: /\nDisallow: /thank-you.html\nDisallow: /tools/\n\nSitemap: %s/sitemap.xml\n' % D
     write('robots.txt', robots)
