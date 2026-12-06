@@ -350,7 +350,7 @@ LANDINGS += [
    ('צריך לסתום חורים לפני שמחזירים דירה שכורה?', 'זה תלוי בחוזה השכירות ובמה שנחשב בלאי סביר. בדקו מה כתוב בחוזה, ודברו עם בעל הדירה מראש. זה מידע כללי, ואינו ייעוץ משפטי.'),
    ('באילו אזורים אתם עובדים?', ALL_CITIES_TEXT),
  ],
- 'guide': 'moving-out-repairs',
+ 'guide': 'wall-hole-repair',
  'cities': ['handyman-tel-aviv', 'handyman-ramat-gan', 'handyman-givatayim', 'handyman-kiryat-ono', 'handyman-kfar-saba', 'handyman-netanya'],
  'band': ('רוצים קירות מתוקנים וצבועים?', 'שלחו תמונות של הקירות, ותקבלו מחיר ומועד.'),
 },
