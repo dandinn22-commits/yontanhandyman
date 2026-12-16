@@ -116,7 +116,7 @@ def website():
 
 def webpage(path, title, desc, speak=None):
     p = {'@type': 'WebPage', '@id': D + path + '#webpage', 'url': D + path, 'name': title, 'description': desc, 'inLanguage': 'he-IL',
-         'isPartOf': {'@id': D + '/#website'}, 'about': {'@id': BIZ_ID}, 'dateModified': C.LAST_UPDATED}
+         'isPartOf': {'@id': D + '/#website'}, 'about': {'@id': BIZ_ID}, 'dateModified': page_upd(path)}
     if speak:
         p['speakable'] = {'@type': 'SpeakableSpecification', 'cssSelector': speak}
     return p
@@ -220,7 +220,7 @@ def header():
 </header>'''
 
 
-def footer():
+def footer(path):
     cities = ''.join('<li><a href="/%s/">הנדימן %s</a></li>' % (c['slug'], c['in']) for c in CITIES)
     guides = ''.join('<li><a href="/guides/%s/">%s</a></li>' % (g['slug'], g['short']) for g in GUIDES)
     return f'''<footer class="foot">
@@ -236,7 +236,7 @@ def footer():
       <nav aria-label="מדריכים"><strong>מדריכים</strong><ul>{guides}<li><a href="/guides/">כל המדריכים</a></li></ul></nav>
       <nav aria-label="מידע"><strong>שירותים</strong><ul>{''.join('<li><a href="/%s/">%s</a></li>' % (l['slug'], l['card']) for l in LANDINGS)}</ul><strong style="margin-top:14px">מידע</strong><ul><li><a href="/accessibility.html">הצהרת נגישות</a></li><li><a href="/privacy.html">מדיניות פרטיות</a></li></ul></nav>
     </div>
-    <p class="foot-copy">© 2026 {C.BRAND} · עודכן לאחרונה: <time datetime="{C.LAST_UPDATED}">{C.LAST_UPDATED_HE}</time></p>
+    <p class="foot-copy">© 2026 {C.BRAND} · עודכן לאחרונה: <time datetime="{page_upd(path)}">{he_date(page_upd(path))}</time></p>
   </div>
 </footer>'''
 
@@ -277,7 +277,7 @@ def page(title, desc, path, content, extra='', robots=None, og='website', wa_tex
 <main id="main">
 {content}
 </main>
-{footer()}
+{footer(path)}
 </div>
 {float_bits(wa_text)}
 {scripts}
@@ -402,6 +402,18 @@ def he_date(iso):
 def g_upd(g):
     """תאריך העדכון האחרון של מדריך (לתצוגה, לנתונים המובנים ולמפת האתר)."""
     return g.get('updated', C.LAST_UPDATED)
+
+
+def page_upd(path):
+    """תאריך השינוי האחרון בתוכן של דף לפי הכתובת שלו."""
+    if path in ('/accessibility.html', '/privacy.html', '/thank-you.html'):
+        return C.LAST_UPDATED
+    if path == '/guides/':
+        return max(g_upd(g) for g in GUIDES)
+    for g in GUIDES:
+        if path == '/guides/%s/' % g['slug']:
+            return g_upd(g)
+    return C.PAGE_UPDATED.get(path, C.CONTENT_UPDATED)
 
 
 def guide_cards(items=None):
@@ -867,9 +879,7 @@ def build_static():
 def build_seo():
     urls = [('/', '1.0')] + [('/%s/' % l['slug'], '0.9') for l in LANDINGS] + [('/%s/' % c['slug'], '0.9' if c['main'] else '0.7') for c in CITIES] + [('/guides/', '0.7')] + \
            [('/guides/%s/' % g['slug'], '0.6') for g in GUIDES] + [('/accessibility.html', '0.2'), ('/privacy.html', '0.2')]
-    lastmod = {'/guides/%s/' % g['slug']: g_upd(g) for g in GUIDES}
-    lastmod['/guides/'] = max(g_upd(g) for g in GUIDES)
-    rows = ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (D, u, max(C.LAST_UPDATED, lastmod.get(u, C.LAST_UPDATED)), p) for u, p in urls)
+    rows = ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (D, u, page_upd(u), p) for u, p in urls)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % rows)
     bots = ['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Bingbot', 'meta-webindexer', 'meta-externalagent', 'meta-externalfetcher']
     robots = '# מנועי חיפוש ומנועים מבוססי בינה מלאכותית: מותר במפורש\n' + ''.join('User-agent: %s\n' % b for b in bots) + \

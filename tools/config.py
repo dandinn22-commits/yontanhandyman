@@ -5,6 +5,19 @@ BRAND = 'יונתן הנדימן'
 DOMAIN = 'https://yonatanhandyman.com'
 LAST_UPDATED = '2026-11-02'
 LAST_UPDATED_HE = '2 בנובמבר 2026'
+
+# תאריך השינוי האחרון בתוכן של כל דף (לא עיצוב או תמונות). כשמשנים תוכן בדף – מעדכנים כאן.
+# מופיע בתחתית הדף, בנתונים המובנים ובמפת האתר. למדריכים יש תאריך משלהם ב-tools/guides.py.
+# LAST_UPDATED נשאר לדפי הנגישות, הפרטיות והתודה בלבד.
+CONTENT_UPDATED = '2026-11-29'
+PAGE_UPDATED = {
+    '/': '2026-11-30',
+    '/door-repair/': '2026-12-09',
+    '/wall-repair/': '2026-12-06',
+    '/laundry-rack-and-pigeon-net/': '2026-12-04',
+    '/shelf-and-picture-hanging/': '2026-12-13',
+    '/silicone-and-faucets/': '2026-12-16',
+}
 PRICES_MONTH_HE = 'נובמבר 2026'
 
 PHONE = '053-619-4330'
