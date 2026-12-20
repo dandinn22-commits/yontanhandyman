@@ -15,7 +15,7 @@ PAGE_UPDATED = {
     '/door-repair/': '2026-12-09',
     '/wall-repair/': '2026-12-06',
     '/laundry-rack-and-pigeon-net/': '2026-12-04',
-    '/shelf-and-picture-hanging/': '2026-12-13',
+    '/shelf-and-picture-hanging/': '2026-12-20',
     '/silicone-and-faucets/': '2026-12-16',
 }
 PRICES_MONTH_HE = 'נובמבר 2026'
