@@ -40,7 +40,10 @@ SHEET_ENDPOINT = ''
 GTM_ID = 'GTM-MHGQPGLN'
 ADS_ID = ''          # לדוגמה AW-123456789
 GA4_ID = ''          # לדוגמה G-ABC123
-ADS_LABELS = {'form': '', 'call': '', 'whatsapp': ''}
+# מזהה גוגל אדס שאליו נשלחות ההמרות. התג עצמו כבר נטען דרך GTM, ולכן ADS_ID נשאר ריק כדי לא לטעון אותו פעמיים.
+ADS_CONV_ID = 'AW-18562163885'
+# call ו-whatsapp: פעולת ההמרה "איש קשר". form נשאר ריק: הטופס נספר אוטומטית בכניסה ל-/thank-you.
+ADS_LABELS = {'form': '', 'call': 'VypNCM_mgLQdEK3JkJNF', 'whatsapp': 'VypNCM_mgLQdEK3JkJNF'}
 
 # קישורים לפרופילים של העסק (פרופיל העסק בגוגל, פייסבוק, אינסטגרם). מופיעים בנתונים המובנים.
 SAME_AS = ['https://maps.google.com/?cid=10697920627432523416']  # פרופיל העסק בגוגל

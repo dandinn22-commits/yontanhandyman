@@ -137,12 +137,14 @@ def css_version():
         a = f.read()
     with open(os.path.join(ROOT, 'assets/site.js'), 'rb') as f:
         a += f.read()
+    with open(os.path.join(ROOT, 'assets/tracking.js'), 'rb') as f:
+        a += f.read()
     return hashlib.md5(a).hexdigest()[:8]
 
 
 def head(title, desc, path, extra='', robots='index, follow, max-image-preview:large, max-snippet:-1', og='website'):
     url = D + path
-    site = {'leadEmail': C.LEAD_EMAIL, 'leadCc': C.LEAD_CC, 'sheet': C.SHEET_ENDPOINT, 'ads': C.ADS_ID, 'ga4': C.GA4_ID,
+    site = {'leadEmail': C.LEAD_EMAIL, 'leadCc': C.LEAD_CC, 'sheet': C.SHEET_ENDPOINT, 'ads': C.ADS_ID, 'adsConv': C.ADS_CONV_ID, 'ga4': C.GA4_ID,
             'labels': C.ADS_LABELS, 'phone': C.PHONE, 'tel': C.PHONE_INTL, 'wa': WA_NUM}
     gtm = ""
     if getattr(C, 'GTM_ID', ''):
