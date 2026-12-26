@@ -230,7 +230,7 @@ def footer(path):
     <div class="foot-grid">
       <div>
         <strong>{C.BRAND}</strong>הנדימן במרכז ובשרון<br>
-        טלפון: <a class="num" data-cta="call-footer" href="{TEL}">{C.PHONE}</a><br>
+        טלפון: <a class="num" data-cta="call-footer" href="{TEL}">{C.PHONE}</a> · <a class="num" data-cta="call-footer-intl" href="{TEL}" dir="ltr">{C.PHONE_INTL}</a><br>
         מייל: <a class="mail" href="mailto:{C.EMAIL}">{C.EMAIL}</a><br>
         {hours(C.HOURS_HE)}
       </div>
@@ -531,7 +531,7 @@ def build_home():
     </div>
     <dl class="facts">
       <div><dt>שם העסק</dt><dd>{C.BRAND}</dd></div>
-      <div><dt>טלפון</dt><dd><a class="num" data-cta="call-facts" href="{TEL}">{C.PHONE}</a></dd></div>
+      <div><dt>טלפון</dt><dd><a class="num" data-cta="call-facts" href="{TEL}">{C.PHONE}</a> · <a class="num" data-cta="call-facts-intl" href="{TEL}" dir="ltr">{C.PHONE_INTL}</a></dd></div>
       <div><dt>מייל</dt><dd><a class="mail" href="mailto:{C.EMAIL}">{C.EMAIL}</a></dd></div>
       <div><dt>אזור שירות</dt><dd>המרכז והשרון</dd></div>
       <div><dt>שעות פעילות</dt><dd>{hours('א׳–ה׳ 08:00–20:00')}<br>{hours('ו׳ 08:00–13:00')}</dd></div>
