@@ -14,7 +14,7 @@ PAGE_UPDATED = {
     '/': '2026-11-30',
     '/door-repair/': '2026-12-23',
     '/wall-repair/': '2026-12-06',
-    '/laundry-rack-and-pigeon-net/': '2026-12-04',
+    '/laundry-rack-and-pigeon-net/': '2026-12-27',
     '/shelf-and-picture-hanging/': '2026-12-20',
     '/silicone-and-faucets/': '2026-12-23',
 }
