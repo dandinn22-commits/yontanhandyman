@@ -903,7 +903,24 @@ ExpiresByType image/png "access plus 1 year"
 ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType text/css "access plus 1 year"
 ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain application/xml text/xml
+</IfModule>
+# אבטחה: כותרות שהדפדפן מכבד
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+# קבצים פנימיים שלא צריכים להיות גלויים
+RedirectMatch 404 (?i)^/(README\.md|\.gitignore|\.nojekyll|CNAME)$
+RedirectMatch 404 ^/\.git(/|$)
 ''')
     L = ['# ' + C.BRAND, '',
          '> %s: תליית מדפים וטלוויזיות, הרכבת רהיטים ותיקוני דלתות במרכז ובשרון. מגיע עם כל הכלים, מחיר סגור מראש. התקשרו %s.' % (C.BRAND, C.PHONE), '',
