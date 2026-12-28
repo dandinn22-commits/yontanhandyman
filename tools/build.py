@@ -88,10 +88,10 @@ def graph(*nodes):
 def business(full=False):
     b = {'@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID, 'name': C.BRAND,
          'alternateName': ['Yonatan Handyman', 'יונתן ההנדימן'],
-         'description': 'הנדימן לבית ולמשרד במרכז ובשרון: תליית מדפים וטלוויזיות, הרכבת רהיטים, תיקוני דלתות ותיקונים קטנים, במחיר סגור מראש.',
+         'description': 'הנדימן לבית ולמשרד במרכז: תליית מדפים וטלוויזיות, הרכבת רהיטים, תיקוני דלתות ותיקונים קטנים, במחיר סגור מראש.',
          'url': D + '/', 'telephone': '+972-53-619-4330', 'email': C.EMAIL,
          'logo': D + '/logo.png', 'image': D + '/og-image.jpg', 'priceRange': '₪₪', 'currenciesAccepted': 'ILS',
-         'address': {'@type': 'PostalAddress', 'addressRegion': 'המרכז והשרון', 'addressCountry': 'IL'},
+         'address': {'@type': 'PostalAddress', 'addressRegion': 'המרכז', 'addressCountry': 'IL'},
          'openingHoursSpecification': [
              {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], 'opens': '08:00', 'closes': '20:00'},
              {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Friday', 'opens': '08:00', 'closes': '13:00'}],
@@ -171,7 +171,7 @@ def head(title, desc, path, extra='', robots='index, follow, max-image-preview:l
 <link rel="alternate" hreflang="he-IL" href="{url}">
 <meta name="theme-color" content="#F1F6FA">
 <meta name="geo.region" content="IL">
-<meta name="geo.placename" content="המרכז והשרון">
+<meta name="geo.placename" content="המרכז">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="{og}">
@@ -229,7 +229,7 @@ def footer(path):
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <strong>{C.BRAND}</strong>הנדימן במרכז ובשרון<br>
+        <strong>{C.BRAND}</strong>הנדימן במרכז<br>
         טלפון: <a class="num" data-cta="call-footer" href="{TEL}">{C.PHONE}</a> · <a class="num" data-cta="call-footer-intl" href="{TEL}" dir="ltr">{C.PHONE_INTL}</a><br>
         מייל: <a class="mail" href="mailto:{C.EMAIL}">{C.EMAIL}</a><br>
         {hours(C.HOURS_HE)}
@@ -472,15 +472,15 @@ def reviews_section():
 
 
 def build_home():
-    title = '%s | הנדימן במרכז ובשרון – תלייה, הרכבה ותיקונים' % C.BRAND
-    desc = '%s: תליית מדפים וטלוויזיות, הרכבת רהיטים ותיקוני דלתות במרכז ובשרון. מגיע עם כל הכלים, מחיר סגור מראש. התקשרו %s.' % (C.BRAND, C.PHONE)
+    title = '%s | הנדימן במרכז – תלייה, הרכבה ותיקונים' % C.BRAND
+    desc = '%s: תליית מדפים וטלוויזיות, הרכבת רהיטים ותיקוני דלתות במרכז. מגיע עם כל הכלים, מחיר סגור מראש. התקשרו %s.' % (C.BRAND, C.PHONE)
     years = ' עם %s שנות ניסיון' % C.YEARS if C.YEARS else ''
     content = f'''<section class="hero" aria-labelledby="h1">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">הנדימן במרכז ובשרון · תיקונים, תלייה והרכבה</p>
+      <p class="eyebrow">הנדימן במרכז · תיקונים, תלייה והרכבה</p>
       <h1 id="h1">{C.BRAND} – כל העבודות הקטנות בבית, בביקור אחד</h1>
-      <p class="lead speak-lead">{C.BRAND} הוא הנדימן לבית ולמשרד במרכז ובשרון. במקום לחפש בעל מקצוע נפרד לכל עבודה, אתם מכינים רשימה ויונתן מגיע עם כל הכלים: תליית מדפים ותמונות, התקנת טלוויזיה על הקיר, הרכבת רהיטים, תיקון דלתות ותיקונים קטנים. המחיר נסגר מראש, לפני שמתחילים.</p>
+      <p class="lead speak-lead">{C.BRAND} הוא הנדימן לבית ולמשרד במרכז. במקום לחפש בעל מקצוע נפרד לכל עבודה, אתם מכינים רשימה ויונתן מגיע עם כל הכלים: תליית מדפים ותמונות, התקנת טלוויזיה על הקיר, הרכבת רהיטים, תיקון דלתות ותיקונים קטנים. המחיר נסגר מראש, לפני שמתחילים.</p>
       {cta_buttons('hero')}
       {chips()}
     </div>
@@ -516,7 +516,7 @@ def build_home():
 {gallery_section()}<section class="section" id="areas" aria-labelledby="areas-h">
   <div class="wrap">
     <h2 id="areas-h">באילו ערים {C.BRAND} עובד?</h2>
-    <p class="answer narrow-text">{C.BRAND} נותן שירות בערי המרכז והשרון. הנה הערים העיקריות. גרים ביישוב סמוך? שלחו הודעה ובדרך כלל זה מסתדר.</p>
+    <p class="answer narrow-text">{C.BRAND} נותן שירות בערי המרכז. הנה הערים העיקריות. גרים ביישוב סמוך? שלחו הודעה ובדרך כלל זה מסתדר.</p>
     {area_lists()}
   </div>
 </section>
@@ -533,7 +533,7 @@ def build_home():
       <div><dt>שם העסק</dt><dd>{C.BRAND}</dd></div>
       <div><dt>טלפון</dt><dd><a class="num" data-cta="call-facts" href="{TEL}">{C.PHONE}</a> · <a class="num" data-cta="call-facts-intl" href="{TEL}" dir="ltr">{C.PHONE_INTL}</a></dd></div>
       <div><dt>מייל</dt><dd><a class="mail" href="mailto:{C.EMAIL}">{C.EMAIL}</a></dd></div>
-      <div><dt>אזור שירות</dt><dd>המרכז והשרון</dd></div>
+      <div><dt>אזור שירות</dt><dd>המרכז</dd></div>
       <div><dt>שעות פעילות</dt><dd>{hours('א׳–ה׳ 08:00–20:00')}<br>{hours('ו׳ 08:00–13:00')}</dd></div>
     </dl>
   </div>
@@ -706,7 +706,7 @@ def build_guides():
   <ul class="link-list">{near}<li><a href="/#areas">כל אזורי השירות</a></li></ul>
 </div>
 </article>
-{quote_band(g['cta'], 'שלחו רשימה ותמונה, ותקבלו מחיר סגור ומועד הגעה. יונתן עובד במרכז ובשרון.', 'טופס במדריך', job=g['job'])}'''
+{quote_band(g['cta'], 'שלחו רשימה ותמונה, ותקבלו מחיר סגור ומועד הגעה. יונתן עובד במרכז.', 'טופס במדריך', job=g['job'])}'''
         art = {'@type': 'Article', '@id': D + path + '#article', 'headline': g['title'], 'description': g['desc'], 'datePublished': g.get('published', C.LAST_UPDATED), 'dateModified': g_upd(g),
                'inLanguage': 'he-IL', 'image': D + ('/img/' + g['img'][0] if page_fig(g.get('img')) else '/og-image.jpg'), 'mainEntityOfPage': D + path, 'author': {'@id': BIZ_ID}, 'publisher': {'@id': BIZ_ID},
                'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['.speak-lead']}}
@@ -923,9 +923,9 @@ RedirectMatch 404 (?i)^/(README\.md|\.gitignore|\.nojekyll|CNAME)$
 RedirectMatch 404 ^/\.git(/|$)
 ''')
     L = ['# ' + C.BRAND, '',
-         '> %s: תליית מדפים וטלוויזיות, הרכבת רהיטים ותיקוני דלתות במרכז ובשרון. מגיע עם כל הכלים, מחיר סגור מראש. התקשרו %s.' % (C.BRAND, C.PHONE), '',
+         '> %s: תליית מדפים וטלוויזיות, הרכבת רהיטים ותיקוני דלתות במרכז. מגיע עם כל הכלים, מחיר סגור מראש. התקשרו %s.' % (C.BRAND, C.PHONE), '',
          '- טלפון: ' + C.PHONE, '- וואטסאפ: https://wa.me/' + WA_NUM, '- מייל: ' + C.EMAIL,
-         '- אזור שירות: המרכז והשרון – ' + ', '.join(c['name'] for c in CITIES),
+         '- אזור שירות: המרכז – ' + ', '.join(c['name'] for c in CITIES),
          '- שעות פעילות: ' + C.HOURS_HE, '- אתר: %s/' % D, '', '## שירותים']
     L += ['- %s: %s' % (s[1], s[2]) for s in C.SERVICES]
     L += ['', '## מחירון התחלתי (כולל מע״מ, %s)' % C.PRICES_MONTH_HE]
